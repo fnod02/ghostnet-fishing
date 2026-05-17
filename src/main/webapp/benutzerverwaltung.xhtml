@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:p="http://primefaces.org/ui"
+    xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Benutzerverwaltung - SHEA SEPHERD</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body styleClass="main-body">
+
+    <!-- Dieser Teil ist für den Header -->
+
+    <p:toolbar style="border-radius: 0; border-left: none; border-right: none; border-top: none; padding: 15px 20px;">
+        <p:toolbarGroup align="left">
+
+            <h:outputText value="Benutzerverwaltung"
+                style="font-weight: bold; font-size: 1.5em; color: #2c3e50; letter-spacing: 1px;" />
+        </p:toolbarGroup>
+
+        <p:toolbarGroup align="right">
+            <p:button outcome="index" value="Zurück zum Menü" icon="pi pi-home" styleClass="ui-button-secondary"
+                style="margin-right: 10px;" />
+
+
+            <h:form rendered="#{authBean.loggedIn}" style="display:inline;">
+                <p:commandButton value="Logout" action="#{authBean.logout()}" icon="pi pi-sign-out"
+                    styleClass="ui-button-danger ui-button-flat" />
+            </h:form>
+        </p:toolbarGroup>
+
+    </p:toolbar>
+
+    <!-- Hauptteil der Seite, alle funktionalitäten -->
+
+    <div class="ui-g" style="padding: 20px;">
+
+        <div class="ui-g-12">
+
+            <h:form id="userForm">
+                <p:growl id="growl" showDetail="true" />
+                <p:messages id="messages" showDetail="true" />
+
+                <p:toolbar style="margin-bottom: 20px;">
+                    <p:toolbarGroup>
+                        <p:commandButton value="Nutzer anlegen" icon="pi pi-plus"
+                            actionListener="#{benutzerBean.prepareCreate()}" oncomplete="PF('userDialog').show()"
+                            update=":dialogForm:userPanel" styleClass="ui-button-success" />
+                    </p:toolbarGroup>
+                </p:toolbar>
+
+                <p:dataTable id="userTable" var="user" value="#{benutzerBean.personen}" rowIndexVar="rowIndex"
+                    style="margin-top: 20px;" emptyMessage="Keine Nutzer gefunden.">
+                    <p:column headerText="#" width="50">
+                        <h:outputText value="#{rowIndex + 1}" />
+                    </p:column>     <!-- wieso nicht -->
+
+                    <p:column headerText="Name">
+                        <h:outputText value="#{user.fullName}" />
+                    </p:column>
+
+                    <p:column headerText="Telefon">
+                        <h:outputText value="#{user.telefonnummer}" />
+                    </p:column>
+
+                    <p:column headerText="E-Mail">
+                        <h:outputText value="#{user.email}" />
+                    </p:column>
+
+                    <p:column headerText="Aktionen" width="150" style="text-align: center;">
+                        <p:commandButton icon="pi pi-key" title="Passwort ändern"
+                            actionListener="#{benutzerBean.prepareChangePassword(user)}"
+                            oncomplete="PF('passwordDialog').show()" update=":passwordForm:passwordPanel"
+                            styleClass="ui-button-warning" style="margin-right: 5px;" />
+
+                        <p:commandButton icon="pi pi-trash" title="Löschen"
+                            actionListener="#{benutzerBean.deletePerson(user)}" update="userTable :userForm:growl"
+                            styleClass="ui-button-danger">
+                            <p:confirm header="Bestätigung"
+                                message="Diesen Nutzer wirklich löschen? Zugeordnete Netze werden freigegeben!"
+                                icon="pi pi-exclamation-triangle" />
+
+                        </p:commandButton>
+                    </p:column>
+
+                </p:dataTable>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350">
+                    <p:commandButton value="Nein" type="button" styleClass="ui-confirmdialog-no ui-button-flat" />
+                    <p:commandButton value="Ja" type="button" styleClass="ui-confirmdialog-yes" />
+                </p:confirmDialog>
+            </h:form>
+
+            <p:dialog header="Nutzer anlegen" widgetVar="userDialog" modal="true" showEffect="fade" hideEffect="fade"
+                resizable="false">
+                <h:form id="dialogForm">
+
+                    <h:panelGrid id="userPanel" columns="2" cellpadding="5">
+                        <p:outputLabel for="vorname" value="Vorname:" />
+                        <p:inputText id="vorname" value="#{benutzerBean.newPerson.vorname}" required="true" />
+
+                        <p:outputLabel for="nachname" value="Nachname:" />
+                        <p:inputText id="nachname" value="#{benutzerBean.newPerson.nachname}" required="true" />
+
+                        <p:outputLabel for="telefon" value="Telefon:" />
+                        <p:inputText id="telefon" value="#{benutzerBean.newPerson.telefonnummer}" />
+
+                        <p:outputLabel for="email" value="E-Mail:" />
+                        <p:inputText id="email" value="#{benutzerBean.newPerson.email}" required="true" />
+
+                        <p:outputLabel for="passwort" value="Passwort:" />
+                        <p:password id="passwort" value="#{benutzerBean.newPerson.passwort}" required="true" />
+
+
+
+
+                    </h:panelGrid>
+
+                    <p:commandButton value="Speichern" actionListener="#{benutzerBean.saveNewPerson()}"
+                        oncomplete="if (!args.validationFailed) PF('userDialog').hide()"
+                        update=":userForm:userTable :userForm:growl :userForm:messages" style="margin-top: 10px;" />
+                </h:form>
+            </p:dialog>
+
+            <p:dialog header="Passwort ändern" widgetVar="passwordDialog" modal="true" showEffect="fade"
+                hideEffect="fade" resizable="false">
+
+                <h:form id="passwordForm">
+                    <h:panelGrid id="passwordPanel" columns="2" cellpadding="5">
+                        <p:outputLabel for="new_password" value="Neues Passwort:" />
+                        <p:password id="new_password" value="#{benutzerBean.newPassword}" required="true" />
+                    </h:panelGrid>
+
+
+                    <p:commandButton value="Aktualisieren" actionListener="#{benutzerBean.changePassword()}"
+                        oncomplete="if (!args.validationFailed) PF('passwordDialog').hide()" update=":userForm:growl"
+                        style="margin-top: 10px;" />
+
+                </h:form>
+            </p:dialog>
+        </div>
+    </div>
+</h:body>
+
+</html>
+
+
+
+
+

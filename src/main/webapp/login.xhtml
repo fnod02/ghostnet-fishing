@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:p="http://primefaces.org/ui"
+    xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Ghost Net Fishing - Login</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+
+<h:body styleClass="register-body">
+
+    <p:card styleClass="form-card login-card">
+        <f:facet name="title">
+            Login
+        </f:facet>
+
+        <h:form id="loginForm">
+            <p:messages id="messages" showDetail="true" />
+
+            <div class="form-grid">
+                <p:outputLabel for="email" value="E-Mail" />
+                <p:inputText id="email" value="#{authBean.email}" required="true"
+                    requiredMessage="Die E-Mail Adresse ist erforderlich" styleClass="form-input-large" />
+
+                <p:outputLabel for="passwort" value="Passwort" />
+                <p:password id="passwort" value="#{authBean.passwort}" required="true"
+                    requiredMessage="Das Passwort ist erforderlich" styleClass="form-input-xlarge" />
+
+                <p:commandButton value="Einloggen" action="#{authBean.login()}" update="loginForm" icon="pi pi-sign-in"
+                    styleClass="form-input" />
+
+                <p:button value="Zurück zum Menü" outcome="index" icon="pi pi-home"
+                    styleClass="ui-button-secondary ui-button-flat form-input" style="margin-top: 10px;" />
+            </div>
+        </h:form>
+    </p:card>
+
+</h:body>
+
+</html>

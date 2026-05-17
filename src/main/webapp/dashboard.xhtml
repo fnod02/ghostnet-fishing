@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+    xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body styleClass="main-body">
+    <p:toolbar style="border-radius: 0; border-left: none; border-right: none; border-top: none; padding: 15px 20px;">
+        <p:toolbarGroup align="left">
+            <h:outputText value="Netze Dashboard"
+                style="font-weight: bold; font-size: 1.5em; color: #2c3e50; letter-spacing: 1px;" />
+        </p:toolbarGroup>
+
+        <p:toolbarGroup align="right">
+            <p:button outcome="index" value="Zurück zum Menü" icon="pi pi-home" styleClass="ui-button-secondary"
+                style="margin-right: 10px;" />
+
+            <h:form rendered="#{authBean.loggedIn}" style="display:inline;">
+                <p:commandButton value="Logout" action="#{authBean.logout()}" icon="pi pi-sign-out"
+                    styleClass="ui-button-danger ui-button-flat" />
+
+            </h:form>
+        </p:toolbarGroup>
+    </p:toolbar>
+
+    <h:form id="form" style="padding: 20px;">
+        <p:panel>
+            
+            <div style="margin-bottom: 20px; display: flex; justify-content: flex-end; align-items: center;">
+                <h:outputText value="Nach Status filtern: " style="font-weight: bold; margin-right: 15px;" />
+                <p:selectOneMenu value="#{dashboardBean.selectedFilter}">
+                    <p:ajax listener="#{dashboardBean.applyFilter}" update="netTable" />
+                    <f:selectItem itemLabel="Alle Netze" itemValue="ALLE" />
+                    <f:selectItem itemLabel="Gemeldete Netze" itemValue="GEMELDET" />
+                    <f:selectItem itemLabel="Bergung bevorstehend" itemValue="BERGUNG_BEVORSTEHEND" />
+                    <f:selectItem itemLabel="Geborgene Netze" itemValue="GEBORGEN" />
+                    <f:selectItem itemLabel="Verschollene Netze" itemValue="VERSCHOLLEN" />
+                </p:selectOneMenu>
+            </div>
+
+            <p:dataTable id="netTable" value="#{dashboardBean.netze}" var="netz" rowIndexVar="rowIndex"
+                emptyMessage="Keine Netze vorhanden.">
+
+                <p:column headerText="#" width="50">
+                    <h:outputText value="#{rowIndex + 1}" />
+                </p:column>
+
+                <p:column headerText="Standort">
+                    <h:outputText value="#{netz.standort}" />
+                </p:column>
+
+                <p:column headerText="Größe (m²)">
+                    <h:outputText value="#{netz.groesse}" />
+                </p:column>
+
+                <p:column headerText="Status">
+                    <h:outputText value="#{netz.status}" />
+                </p:column>
+
+                <p:column headerText="Meldende Person">
+                    <h:outputText
+                        value="#{netz.meldendePerson != null ? netz.meldendePerson.fullName.concat(' (').concat(netz.meldendePerson.telefonnummer).concat(')') : 'Anonym'}" />
+                </p:column>
+
+                <p:column headerText="Bergende Person">
+                    <h:outputText value="#{netz.bergendePerson != null ? netz.bergendePerson.fullName : '-'}" />
+                </p:column>
+
+                <p:column headerText="Aktionen" width="260" style="text-align: center;">
+                    <div
+                        style="display: flex; gap: 5px; flex-wrap: nowrap; align-items: center; justify-content: center;">
+                        <p:commandButton title="Bergung eintragen" icon="pi pi-user-plus"
+                            disabled="#{netz.status != 'GEMELDET'}"
+                            actionListener="#{dashboardBean.bergungEintragenDirekt(netz)}" update="netTable"
+                            onclick="return confirm('Möchtest du dich für die Bergung dieses Netzes eintragen?');" />
+
+                        <p:commandButton title="Als Geborgen markieren" icon="pi pi-check"
+                            disabled="#{netz.status != 'BERGUNG_BEVORSTEHEND'}"
+                            actionListener="#{dashboardBean.markAsGeborgen(netz)}" update="netTable"
+                            styleClass="ui-button-success" />
+
+                        <p:commandButton title="Bergung freigeben" icon="pi pi-unlock"
+                            disabled="#{netz.status != 'BERGUNG_BEVORSTEHEND'}"
+                            actionListener="#{dashboardBean.freigeben(netz)}" update="netTable"
+                            styleClass="ui-button-warning" />
+
+                        <p:commandButton title="Als Verschollen melden" icon="pi pi-times"
+                            disabled="#{netz.status == 'GEBORGEN' or netz.status == 'VERSCHOLLEN'}"
+                            actionListener="#{dashboardBean.eintragenAlsVerschollenDirekt(netz)}" update="netTable"
+                            styleClass="ui-button-danger"
+                            onclick="return confirm('Möchtest du dieses Netz wirklich als verschollen melden?');" />
+
+                        <p:commandButton icon="pi pi-trash" title="Unwiderruflich Löschen"
+                            actionListener="#{dashboardBean.deleteNetz(netz)}" update="netTable"
+                            styleClass="ui-button-danger ui-button-outlined"
+                            onclick="return confirm('Möchtest du dieses Netz wirklich unwiderruflich aus der Datenbank löschen?');" />
+                    </div>
+                </p:column>
+
+            </p:dataTable>
+        </p:panel>
+
+    </h:form>
+
+
+
+
+
+</h:body>
+
+</html>

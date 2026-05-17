@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body styleClass="main-body">
+
+    <!-- Header für die Seite -->
+    <p:toolbar style="border-radius: 0; border-left: none; border-right: none; border-top: none; padding: 15px 20px;">
+        <p:toolbarGroup align="left">
+            <h:outputText value="SHEA SEPHERD"
+                style="font-weight: bold; font-size: 1.5em; color: #2c3e50; letter-spacing: 1px;" />
+        </p:toolbarGroup>
+        <p:toolbarGroup align="right">
+            <h:form rendered="#{authBean.loggedIn}">
+                <p:commandButton value="Logout" action="#{authBean.logout()}" icon="pi pi-sign-out"
+                    styleClass="ui-button-danger ui-button-flat" />
+            </h:form>
+        </p:toolbarGroup>
+    </p:toolbar>
+
+    <!-- Main Bereich der Seite, die Zentrierung erfolgt auch hier -->
+    <div class="ui-g" style="margin-top: 50px;">
+        <div class="ui-g-12 ui-md-10 ui-lg-8" style="margin: 0 auto;">
+
+            <p:panel header="Geisternetze Verwaltung"
+                style="box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: none; text-align: center;">
+
+                <h:outputText
+                    value="Willkommen beim Portal zur Meldung und Bergung von Geisternetzen. Bitte wählen Sie aus den unten stehenden Aktionen."
+                    style="display: block; margin-bottom: 30px; color: #555;" />
+
+                <div class="ui-g" style="display: flex; justify-content: center; flex-wrap: wrap;">
+
+                    <h:panelGroup rendered="#{not authBean.loggedIn}"
+                        style="display: block; width: 33%; padding: 15px; box-sizing: border-box;">
+                        <p:card
+                            style="background-color: #ffffff; border: 1px solid #e0e0e0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); height: 100%;">
+                            <i class="pi pi-user-plus"
+                                style="font-size: 3rem; color: #64B5F6; display: block; margin-bottom: 20px;"></i>
+                            <h:outputText value="Neu hier?"
+                                style="font-weight: bold; font-size: 1.1em; display: block; margin-bottom: 20px;" />
+                            <p:button value="Registrieren" outcome="register" icon="pi pi-user-plus" iconPos="right"
+                                style="width: 100%; padding: 5px; background: linear-gradient(to right, #64B5F6, #0D47A1); border: none; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);" />
+                        </p:card>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{not authBean.loggedIn}"
+                        style="display: block; width: 33%; padding: 15px; box-sizing: border-box;">
+                        <p:card
+                            style="background-color: #ffffff; border: 1px solid #e0e0e0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); height: 100%;">
+                            <i class="pi pi-sign-in"
+                                style="font-size: 3rem; color: #1E88E5; display: block; margin-bottom: 20px;"></i>
+                            <h:outputText value="Bereits Account?"
+                                style="font-weight: bold; font-size: 1.1em; display: block; margin-bottom: 20px;" />
+                            <p:button value="Login" outcome="login" icon="pi pi-sign-in" iconPos="right"
+                                style="width: 100%; padding: 5px; background: linear-gradient(to right, #64B5F6, #0D47A1); border: none; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);" />
+                        </p:card>
+                    </h:panelGroup>
+
+                    <!-- FÜR ALLE SICHTBAR -->
+                    <h:panelGroup style="display: block; width: 33%; padding: 15px; box-sizing: border-box;">
+                        <p:card
+                            style="background-color: #ffffff; border: 1px solid #e0e0e0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); height: 100%;">
+                            <i class="pi pi-plus-circle"
+                                style="font-size: 3rem; color: #1565C0; display: block; margin-bottom: 20px;"></i>
+                            <h:outputText value="Netz gesichtet?"
+                                style="font-weight: bold; font-size: 1.1em; display: block; margin-bottom: 20px;" />
+                            <p:button value="#{authBean.loggedIn ? 'Netz melden' : 'Netz anonym melden'}"
+                                outcome="melden" icon="pi pi-arrow-right" iconPos="right"
+                                style="width: 100%; padding: 5px; background: linear-gradient(to right, #64B5F6, #0D47A1); border: none; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);" />
+                        </p:card>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{authBean.loggedIn}"
+                        style="display: block; width: 33%; padding: 15px; box-sizing: border-box;">
+                        <p:card
+                            style="background-color: #ffffff; border: 1px solid #e0e0e0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); height: 100%;">
+                            <i class="pi pi-list"
+                                style="font-size: 3rem; color: #0D47A1; display: block; margin-bottom: 20px;"></i>
+                            <h:outputText value="Bergungen verwalten und einsehen."
+                                style="font-weight: bold; font-size: 1.1em; display: block; margin-bottom: 20px;" />
+                            <p:button value="Geisternetze verwalten" outcome="dashboard" icon="pi pi-arrow-right"
+                                iconPos="right"
+                                style="width: 100%; padding: 5px; background: linear-gradient(to right, #64B5F6, #0D47A1); border: none; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);" />
+                        </p:card>
+                    </h:panelGroup>
+
+                    <h:panelGroup rendered="#{authBean.loggedIn}"
+                        style="display: block; width: 33%; padding: 15px; box-sizing: border-box;">
+                        <p:card
+                            style="background-color: #ffffff; border: 1px solid #e0e0e0; box-shadow: 0 2px 8px rgba(0,0,0,0.05); height: 100%;">
+                            <i class="pi pi-users"
+                                style="font-size: 3rem; color: #0277BD; display: block; margin-bottom: 20px;"></i>
+                            <h:outputText value="Nutzer und Rollen."
+                                style="font-weight: bold; font-size: 1.1em; display: block; margin-bottom: 20px;" />
+                            <p:button value="Benutzerverwaltung" outcome="benutzerverwaltung" icon="pi pi-users"
+                                iconPos="right"
+                                style="width: 100%; padding: 5px; background: linear-gradient(to right, #64B5F6, #0D47A1); border: none; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);" />
+                        </p:card>
+                    </h:panelGroup>
+
+                </div>
+            </p:panel>
+
+        </div>
+    </div>
+
+</h:body>
+
+</html>

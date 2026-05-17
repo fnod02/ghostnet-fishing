@@ -1,0 +1,43 @@
+.register-body {
+    margin: 0;
+    background: #f4f6f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.main-body {
+    margin: 0;
+    background: #f4f6f9;
+}
+
+.form-card {
+    width: 450px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.login-card {
+    width: 400px;
+}
+
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.form-input {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.form-input-large {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.form-input-xlarge {
+    width: 100%;
+    margin-bottom: 20px;
+}

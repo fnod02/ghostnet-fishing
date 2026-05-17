@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+    xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+
+<h:body styleClass="main-body">
+    <h:form>
+        <p:panel header="Geisternetz erfassen">
+
+            <p:staticMessage severity="info" summary=""
+                detail="Bitte trage hier den Standort in Koordinaten sowie die geschätzte Größe des Netzes ein."
+                style="width: 100%; margin-bottom: 20px" />
+
+            <p:messages id="messages" showDetail="true" />
+
+            <h:panelGrid columns="2" cellpadding="5">
+                <h:outputLabel for="standort" value="GPS Standort (z.B. 40°23'46.2&quot;N 4°45'28.4&quot;E):" />
+                <p:inputText id="standort" value="#{meldenBean.standort}" required="true" />
+
+                <h:outputLabel for="groesse" value="Geschätzte Größe (m²):" />
+                <p:inputNumber id="groesse" value="#{meldenBean.groesse}" required="true" decimalPlaces="2"
+                    minValue="0.01" upDownButtons="true" step="0.10" />
+
+            </h:panelGrid>
+
+            <p:divider align="left">
+                <b>Freiwillige Angaben zur meldenden Person</b>
+            </p:divider>
+
+            <!-- Angaben sind Freiwillig werden in der DB auch als solche behandelt -->
+
+            <h:panelGroup rendered="#{authBean.loggedIn}">
+                <div style="margin-bottom: 20px; padding: 10px;">
+                    <p:selectBooleanCheckbox id="anonymMelden" value="#{meldenBean.anonymMelden}"
+                        itemLabel="Netz als anonyme Person melden, alle Angaben sind optional" />
+                </div>
+            </h:panelGroup>
+
+            <h:panelGroup rendered="#{not authBean.loggedIn}">
+                <h:panelGrid columns="2" cellpadding="5">
+
+                    <h:outputLabel for="vorname" value="Vorname :" />
+                    <p:inputText id="vorname" value="#{meldenBean.reporterVorname}" />
+
+                    <h:outputLabel for="nachname" value="Nachname :" />
+                    <p:inputText id="nachname" value="#{meldenBean.reporterNachname}" />
+
+                    <h:outputLabel for="telefon" value="Telefonnummer :" />
+                    <p:inputText id="telefon" value="#{meldenBean.reporterTelefonnummer}" />
+
+                    <h:outputLabel for="email" value="E-Mail Adresse " />
+                    <p:inputText id="email" value="#{meldenBean.reporterEmail}" />
+
+                </h:panelGrid>
+            </h:panelGroup>
+
+            <h:panelGroup style="margin-top:15px; display:block;">
+                <p:commandButton value="Speichern" action="#{meldenBean.melden}" update="@form" icon="pi pi-check"
+                    style="background: linear-gradient(to right, #64B5F6, #0D47A1); border: none; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);" />
+                <p:commandButton value="Zurück zum Menü" action="index?faces-redirect=true" immediate="true"
+                    icon="pi pi-home"
+                    style="margin-left:10px; background: linear-gradient(to right, #64B5F6, #0D47A1); border: none; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.3);" />
+            </h:panelGroup>
+        </p:panel>
+    </h:form>
+
+</h:body>
+
+
+</html>
+
+
+
+

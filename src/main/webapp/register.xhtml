@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:p="http://primefaces.org/ui"
+    xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Ghost Net Fishing - Registrierung</title>
+    <h:outputStylesheet library="css" name="style.css" />
+</h:head>
+<h:body styleClass="register-body">
+
+    <p:card styleClass="form-card">
+        <f:facet name="title">
+            Einen neuen Account Registrieren
+        </f:facet>
+
+        <h:form id="registerForm">
+            <p:messages id="messages" showDetail="true" />
+
+            <div class="form-grid">
+                <p:outputLabel for="vorname" value="Vorname" />
+                <p:inputText id="vorname" value="#{authBean.newPerson.vorname}" required="true"
+                    requiredMessage="Dein Vorname ist erforderlich" styleClass="form-input" />
+
+                <p:outputLabel for="nachname" value="Nachname" />
+                <p:inputText id="nachname" value="#{authBean.newPerson.nachname}" required="true"
+                    requiredMessage="Dein Nachname ist erforderlich" styleClass="form-input" />
+
+                <p:outputLabel for="telefon" value="Telefonnummer" />
+                <p:inputText id="telefon" value="#{authBean.newPerson.telefonnummer}"
+                    styleClass="form-input" />
+
+                <p:outputLabel for="email" value="E-Mail" />
+                <p:inputText id="email" value="#{authBean.newPerson.email}" required="true"
+                    requiredMessage="Deine E-Mail Adresse ist erforderlich"
+                    styleClass="form-input" />
+
+                <p:outputLabel for="passwort" value="Passwort" />
+                <p:password id="passwort" value="#{authBean.newPerson.passwort}" required="true"
+                    requiredMessage="Passwort ist erforderlich" styleClass="form-input-xlarge"
+                    feedback="true" promptLabel="Bitte Passwort eingeben" weakLabel="Schwach" goodLabel="Gut"
+                    strongLabel="Stark" />
+
+                <p:commandButton value="Registrieren" action="#{authBean.register()}" update="registerForm"
+                    icon="pi pi-user-plus" styleClass="form-input" />
+
+                <p:button value="Zurück zum Menü" outcome="index" icon="pi pi-home"
+                    styleClass="ui-button-secondary ui-button-flat form-input" style="margin-top: 10px;" />
+            </div>
+        </h:form>
+    </p:card>
+
+
+</h:body>
+
+</html>
